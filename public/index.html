@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Client Portal API</title>
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&f[]=jetbrains-mono@400,500&display=swap"
+    />
+    <style>
+      :root {
+        --bg: #0b0d10;
+        --panel: #11151a;
+        --border: #1f2630;
+        --fg: #e7ecf2;
+        --muted: #8a96a6;
+        --accent: #4ad3a3;
+        --accent-2: #6ea8ff;
+        --warn: #ffcf6e;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; padding: 0; background: var(--bg); color: var(--fg); }
+      body { font-family: 'Satoshi', system-ui, sans-serif; line-height: 1.55; }
+      code, pre { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+      a { color: var(--accent-2); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+
+      .wrap { max-width: 980px; margin: 0 auto; padding: 64px 24px 96px; }
+      header { display: flex; align-items: center; gap: 14px; margin-bottom: 32px; }
+      .logo {
+        width: 36px; height: 36px; display: grid; place-items: center;
+        border: 1px solid var(--border); border-radius: 10px; background: var(--panel);
+      }
+      h1 { font-size: 28px; font-weight: 700; margin: 0; letter-spacing: -0.01em; }
+      h2 { font-size: 18px; font-weight: 600; margin: 40px 0 12px; letter-spacing: -0.005em; }
+      p { color: var(--muted); margin: 0 0 16px; }
+      .lead { color: var(--fg); font-size: 17px; max-width: 70ch; }
+
+      .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin: 16px 0 8px; }
+      .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+      .card h3 { margin: 0 0 6px; font-size: 14px; font-weight: 600; color: var(--fg); }
+      .card p  { margin: 0; font-size: 13px; }
+
+      .row { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 28px; }
+      .btn {
+        display: inline-flex; align-items: center; gap: 8px;
+        padding: 10px 16px; border-radius: 10px; font-weight: 500;
+        background: var(--accent); color: #06130d; border: 1px solid transparent;
+      }
+      .btn.secondary { background: transparent; color: var(--fg); border-color: var(--border); }
+      .btn:hover { text-decoration: none; filter: brightness(1.05); }
+
+      pre {
+        background: var(--panel); border: 1px solid var(--border);
+        border-radius: 12px; padding: 16px; overflow-x: auto; font-size: 13px;
+      }
+      .pill {
+        display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 999px;
+        background: rgba(74,211,163,0.12); color: var(--accent); border: 1px solid rgba(74,211,163,0.25);
+        margin-left: 8px; vertical-align: middle;
+      }
+      hr { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
+      footer { color: var(--muted); font-size: 13px; }
+      kbd {
+        background: #0e1217; border: 1px solid var(--border); border-bottom-width: 2px;
+        border-radius: 6px; padding: 2px 6px; font-family: 'JetBrains Mono', monospace; font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <div class="logo" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 7h16M4 12h10M4 17h16" />
+          </svg>
+        </div>
+        <h1>Client Portal API <span class="pill">live</span></h1>
+      </header>
+
+      <p class="lead">
+        Backend production-ready costruito con <strong>Node.js + Express + TypeScript</strong>,
+        <strong>Prisma ORM</strong>, autenticazione <strong>JWT</strong> con refresh token,
+        controllo accessi <strong>RBAC</strong>, upload/download documenti tramite
+        <strong>Multer</strong> + storage <strong>S3-compatibile</strong>, e documentazione
+        <strong>Swagger / OpenAPI</strong>.
+      </p>
+
+      <div class="row">
+        <a class="btn" href="/api/docs">📘 Apri Swagger UI</a>
+        <a class="btn secondary" href="/api/openapi.json">openapi.json</a>
+        <a class="btn secondary" href="/api/health">/api/health</a>
+      </div>
+
+      <div class="grid">
+        <div class="card"><h3>Auth</h3><p>register / login / refresh / logout / me</p></div>
+        <div class="card"><h3>Users</h3><p>CRUD profili, RBAC ADMIN/USER, paginazione + ricerca</p></div>
+        <div class="card"><h3>Documents</h3><p>upload multipart, list per utente, download stream o URL firmato</p></div>
+        <div class="card"><h3>Storage</h3><p>local dev / AWS S3 / MinIO / R2 / B2 / Spaces</p></div>
+        <div class="card"><h3>Quality</h3><p>Helmet, CORS, rate limit, Pino logger, Zod validation</p></div>
+        <div class="card"><h3>Docs</h3><p>OpenAPI 3 generato dai JSDoc, UI persistente con Bearer auth</p></div>
+      </div>
+
+      <h2>Quickstart demo</h2>
+      <p>Apri Swagger e prova questa sequenza dall'alto in basso:</p>
+      <pre><code>1. POST /api/auth/register   → crea un utente
+2. POST /api/auth/login      → ottieni accessToken
+3. Clicca "Authorize" 🔒 in alto a destra e incolla il token
+4. POST /api/documents       → carica un file (campo "file")
+5. GET  /api/documents       → vedi i tuoi documenti
+6. GET  /api/documents/{id}/download → scarica il file</code></pre>
+
+      <h2>Admin demo</h2>
+      <p>Un account admin è già seedato:</p>
+      <pre><code>email:    admin@example.com
+password: Admin123!</code></pre>
+
+      <hr />
+      <footer>
+        Stack: Express · TypeScript · Prisma · PostgreSQL/SQLite · JWT · Multer · AWS SDK v3 · Swagger ·
+        Helmet · Zod · Pino. Repo &amp; istruzioni di deploy nel README.
+      </footer>
+    </div>
+  </body>
+</html>
